@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>BUGVERSE - Case 02</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🕵️ BUGVERSE</div>
+
+    <div class="subtitle">
+        JAVA EXCEPTION DETECTIVE
+    </div>
+
+</header>
+
+
+<main>
+
+    <div class="case-top">
+
+        <div>
+
+            <p class="tag">CASE FILE #02</p>
+
+            <h1>TRAFFIC CALCULATOR</h1>
+
+            <p class="description">
+                The smart traffic dashboard has stopped
+                calculating average vehicle speed.
+            </p>
+
+        </div>
+
+        <div class="severity">
+            🔴 CRITICAL
+        </div>
+
+    </div>
+
+
+    <!-- INCIDENT -->
+
+    <section class="incident">
+
+        <h2>🚨 INCIDENT REPORT</h2>
+
+        <div class="incident-grid">
+
+            <div>
+                <span>SYSTEM</span>
+                <strong>Smart Traffic Dashboard</strong>
+            </div>
+
+            <div>
+                <span>STATUS</span>
+                <strong class="red">CALCULATION FAILED</strong>
+            </div>
+
+            <div>
+                <span>TIME</span>
+                <strong>03:00 AM</strong>
+            </div>
+
+        </div>
+
+
+        <div class="symptom">
+
+            <strong>SYMPTOM</strong>
+
+            <p>
+                The dashboard crashes while calculating
+                the average speed when no vehicles are
+                detected.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVIDENCE -->
+
+    <section>
+
+        <h2>🔎 INVESTIGATION EVIDENCE</h2>
+
+        <div class="evidence-grid">
+
+            <div class="evidence">
+
+                <span>📊 SENSOR DATA</span>
+
+                <p>
+                    Total Speed: 0 km/h
+                </p>
+
+                <p>
+                    Vehicles: 0
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>📜 SYSTEM LOG</span>
+
+                <p>
+                    Traffic data received
+                </p>
+
+                <p>
+                    Calculating average speed...
+                </p>
+
+                <p class="red">
+                    ERROR: Calculation failed
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>⚠️ OBSERVATION</span>
+
+                <p>
+                    Failure occurs during the
+                    average speed calculation.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORIGINAL CODE -->
+
+    <section class="code-section">
+
+        <div class="section-title">
+
+            <h2>💻 ORIGINAL CODE</h2>
+
+            <span class="failed">
+                ● FAILED
+            </span>
+
+        </div>
+
+
+        <pre><code>
+public class Traffic {
+
+    public static void main(String[] args) {
+
+        int totalSpeed = 0;
+
+        int vehicles = 0;
+
+        int averageSpeed =
+            totalSpeed / vehicles;
+
+        System.out.println(
+            "Average Speed: "
+            + averageSpeed
+        );
+
+    }
+}
+        </code></pre>
+
+    </section>
+
+
+    <!-- DIAGNOSIS -->
+
+    <section class="diagnosis">
+
+        <h2>🧠 DIAGNOSIS</h2>
+
+        <p class="question">
+            What exception caused this incident?
+        </p>
+
+
+        <select id="exception">
+
+            <option value="">
+                Select the exception
+            </option>
+
+            <option value="NullPointerException">
+                NullPointerException
+            </option>
+
+            <option value="ArithmeticException">
+                ArithmeticException
+            </option>
+
+            <option value="ArrayIndexOutOfBoundsException">
+                ArrayIndexOutOfBoundsException
+            </option>
+
+            <option value="NumberFormatException">
+                NumberFormatException
+            </option>
+
+            <option value="FileNotFoundException">
+                FileNotFoundException
+            </option>
+
+        </select>
+
+
+        <p class="question">
+            Explain why the program failed.
+        </p>
+
+
+        <textarea
+            id="explanation"
+            placeholder="Explain the root cause..."></textarea>
+
+
+        <button onclick="diagnose()">
+            SUBMIT DIAGNOSIS →
+        </button>
+
+
+        <div id="result"></div>
+
+    </section>
+
+
+    <!-- PATCH -->
+
+    <section id="fixSection" class="fix-section">
+
+        <h2>🔧 PATCH THE PROGRAM</h2>
+
+        <p>
+            Prevent the calculation from dividing by zero.
+        </p>
+
+
+        <div class="code-label">
+            ORIGINAL
+        </div>
+
+
+        <pre><code>
+int averageSpeed =
+    totalSpeed / vehicles;
+        </code></pre>
+
+
+        <div class="code-label">
+            YOUR PATCH
+        </div>
+
+
+        <textarea
+            id="codeFix"
+            spellcheck="false">int averageSpeed = 0;</textarea>
+
+
+        <button onclick="verifyCodeFix()">
+            ▶ VERIFY PATCH
+        </button>
+
+
+        <div id="fixResult"></div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+function diagnose() {
+
+    let exception =
+        document.getElementById("exception").value;
+
+    let result =
+        document.getElementById("result");
+
+
+    if (exception === "ArithmeticException") {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                ✅ CORRECT DIAGNOSIS
+
+                <p>
+                The program attempts to divide
+                <b>0 by 0</b>.
+                </p>
+
+                <p>
+                Java throws an
+                <b>ArithmeticException</b>
+                when integer division uses zero
+                as the divisor.
+                </p>
+
+            </div>
+
+        `;
+
+        document.getElementById("fixSection")
+            .style.display = "block";
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ INCORRECT DIAGNOSIS
+
+                <p>
+                Look at the values of
+                <b>totalSpeed</b> and
+                <b>vehicles</b>.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+function verifyCodeFix() {
+
+    let code =
+        document.getElementById("codeFix").value.trim();
+
+    let result =
+        document.getElementById("fixResult");
+
+
+    if (
+        code.includes("averageSpeed = 0")
+        ||
+        code.includes("vehicles != 0")
+    ) {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                🟢 PATCH VERIFIED
+
+                <h3>PROGRAM OUTPUT</h3>
+
+                <pre>
+Average Speed: 0 km/h
+                </pre>
+
+                <hr>
+
+                <h3>🎉 CASE RESOLVED</h3>
+
+                <p>
+                Exception:
+                ArithmeticException
+                </p>
+
+                <p>
+                Root Cause:
+                The program attempted to divide
+                by zero because the vehicle count
+                was zero.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ PATCH FAILED
+
+                <p>
+                The program can still attempt
+                division by zero.
+                </p>
+
+                <p>
+                Hint: Make sure the calculation
+                handles a vehicle count of zero.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>

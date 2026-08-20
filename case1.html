@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>BUGVERSE - Case 01</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🕵️ BUGVERSE</div>
+
+    <div class="subtitle">
+        JAVA EXCEPTION DETECTIVE
+    </div>
+
+</header>
+
+
+<main>
+
+    <div class="case-top">
+
+        <div>
+            <p class="tag">CASE FILE #01</p>
+
+            <h1>CHECKOUT FAILURE</h1>
+
+            <p class="description">
+                The e-commerce checkout service has suddenly stopped
+                processing customer orders.
+            </p>
+        </div>
+
+        <div class="severity">
+            🔴 CRITICAL
+        </div>
+
+    </div>
+
+
+    <!-- INCIDENT -->
+
+    <section class="incident">
+
+        <h2>🚨 INCIDENT REPORT</h2>
+
+        <div class="incident-grid">
+
+            <div>
+                <span>SYSTEM</span>
+                <strong>E-Commerce Checkout</strong>
+            </div>
+
+            <div>
+                <span>STATUS</span>
+                <strong class="red">APPLICATION DOWN</strong>
+            </div>
+
+            <div>
+                <span>AFFECTED USERS</span>
+                <strong>1,284</strong>
+            </div>
+
+        </div>
+
+        <div class="symptom">
+
+            <strong>SYMPTOM</strong>
+
+            <p>
+                Customers are unable to complete their orders.
+                The checkout service crashes when processing
+                an expired user session.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVIDENCE -->
+
+    <section>
+
+        <h2>🔎 INVESTIGATION EVIDENCE</h2>
+
+        <div class="evidence-grid">
+
+            <div class="evidence">
+
+                <span>📜 LOG</span>
+
+                <p>
+                    Checkout request received
+                </p>
+
+                <p>
+                    Loading user session...
+                </p>
+
+                <p class="red">
+                    ERROR: Checkout failed
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>📥 INPUT</span>
+
+                <p>
+                    User ID: 1042
+                </p>
+
+                <p>
+                    Session: EXPIRED
+                </p>
+
+                <p class="red">
+                    User Object: null
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>⚠️ OBSERVATION</span>
+
+                <p>
+                    Failure occurs while accessing
+                    the user's billing information.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORIGINAL CODE -->
+
+    <section class="code-section">
+
+        <div class="section-title">
+
+            <h2>💻 ORIGINAL CODE</h2>
+
+            <span class="failed">
+                ● FAILED
+            </span>
+
+        </div>
+
+
+        <pre><code>
+public class Checkout {
+
+    public static void main(String[] args) {
+
+        String user = null;
+
+        System.out.println(
+            "Processing checkout for: "
+            + user.toUpperCase()
+        );
+
+        System.out.println("Order placed!");
+
+    }
+}
+        </code></pre>
+
+    </section>
+
+
+    <!-- DIAGNOSIS -->
+
+    <section class="diagnosis">
+
+        <h2>🧠 DIAGNOSIS</h2>
+
+        <p class="question">
+            What exception caused this incident?
+        </p>
+
+
+        <select id="exception">
+
+            <option value="">
+                Select the exception
+            </option>
+
+            <option value="NullPointerException">
+                NullPointerException
+            </option>
+
+            <option value="ArithmeticException">
+                ArithmeticException
+            </option>
+
+            <option value="ArrayIndexOutOfBoundsException">
+                ArrayIndexOutOfBoundsException
+            </option>
+
+            <option value="NumberFormatException">
+                NumberFormatException
+            </option>
+
+            <option value="FileNotFoundException">
+                FileNotFoundException
+            </option>
+
+        </select>
+
+
+        <p class="question">
+            Explain why the program failed.
+        </p>
+
+
+        <textarea id="explanation"
+            placeholder="Explain the root cause in your own words...">
+        </textarea>
+
+
+        <button onclick="diagnose()">
+            SUBMIT DIAGNOSIS →
+        </button>
+
+
+        <div id="result"></div>
+
+    </section>
+
+
+    <!-- FIX -->
+
+<section id="fixSection" class="fix-section">
+
+    <h2>🔧 PATCH THE PROGRAM</h2>
+
+    <p>
+        The checkout service failed because the user object
+        was not initialized.
+    </p>
+
+    <div class="code-label">
+        ORIGINAL
+    </div>
+
+    <pre><code>String user = null;</code></pre>
+
+    <div class="code-label">
+        YOUR PATCH
+    </div>
+
+    <textarea
+        id="codeFix"
+        spellcheck="false"
+        placeholder="Write the corrected Java statement here...">String user = null;</textarea>
+
+    <button onclick="verifyCodeFix()">
+        ▶ VERIFY PATCH
+    </button>
+
+    <div id="fixResult"></div>
+
+</section>
+
+
+</main>
+
+
+<script>
+
+function diagnose() {
+
+    let exception =
+        document.getElementById("exception").value;
+
+    let explanation =
+        document.getElementById("explanation").value;
+
+    let result =
+        document.getElementById("result");
+
+
+    if (exception === "NullPointerException") {
+
+        result.innerHTML = `
+            <div class="success">
+                ✅ CORRECT DIAGNOSIS
+
+                <p>
+                The variable <b>user</b> contains null.
+                Calling <b>toUpperCase()</b> on a null
+                reference causes a NullPointerException.
+                </p>
+            </div>
+        `;
+
+        document.getElementById("fixSection")
+            .style.display = "block";
+
+    } else {
+
+        result.innerHTML = `
+            <div class="error">
+                ❌ INCORRECT DIAGNOSIS
+
+                <p>
+                Inspect the evidence again.
+                What value does the user variable contain?
+                </p>
+            </div>
+        `;
+
+    }
+
+}
+
+function verifyCodeFix() {
+
+    let code =
+        document.getElementById("codeFix").value.trim();
+
+    let result =
+        document.getElementById("fixResult");
+
+
+    if (
+        code.includes('String user = "Student";')
+        ||
+        code.includes('String user = "Customer";')
+    ) {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                🟢 PATCH VERIFIED
+
+                <p>
+                The user variable now contains a valid value.
+                </p>
+
+                <hr>
+
+                <h3>PROGRAM OUTPUT</h3>
+
+                <pre>
+Processing checkout for: STUDENT
+Order placed!
+                </pre>
+
+                <h3>🎉 CASE RESOLVED</h3>
+
+                <p>
+                Exception:
+                NullPointerException
+                </p>
+
+                <p>
+                Root Cause:
+                The program attempted to call
+                <b>toUpperCase()</b> on a null reference.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ PATCH FAILED
+
+                <p>
+                The user variable is still null
+                or has not been initialized correctly.
+                </p>
+
+                <p>
+                Hint: Replace <b>null</b> with a valid
+                String value.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+</script>
+
+
+</body>
+</html>

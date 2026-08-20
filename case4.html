@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>BUGVERSE - Case 04</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🕵️ BUGVERSE</div>
+
+    <div class="subtitle">
+        JAVA EXCEPTION DETECTIVE
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- CASE HEADER -->
+
+    <div class="case-top">
+
+        <div>
+
+            <p class="tag">CASE FILE #04</p>
+
+            <h1>WEATHER SENSOR</h1>
+
+            <p class="description">
+                A weather monitoring station has stopped
+                processing humidity readings from its
+                sensor network.
+            </p>
+
+        </div>
+
+        <div class="severity">
+            🔴 CRITICAL
+        </div>
+
+    </div>
+
+
+    <!-- INCIDENT -->
+
+    <section class="incident">
+
+        <h2>🚨 INCIDENT REPORT</h2>
+
+        <div class="incident-grid">
+
+            <div>
+
+                <span>SYSTEM</span>
+
+                <strong>
+                    Weather Monitoring System
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>STATUS</span>
+
+                <strong class="red">
+                    SENSOR DATA REJECTED
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>SENSOR</span>
+
+                <strong>
+                    HUMIDITY-07
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="symptom">
+
+            <strong>SYMPTOM</strong>
+
+            <p>
+                The backend crashes while converting the
+                humidity value received from the sensor
+                into a numerical value.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVIDENCE -->
+
+    <section>
+
+        <h2>🔎 INVESTIGATION EVIDENCE</h2>
+
+        <div class="evidence-grid">
+
+            <div class="evidence">
+
+                <span>🌡️ SENSOR DATA</span>
+
+                <p>
+                    Temperature: 28°C
+                </p>
+
+                <p>
+                    Humidity: <b>75%</b>
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>📜 SYSTEM LOG</span>
+
+                <p>
+                    Sensor data received
+                </p>
+
+                <p>
+                    Reading humidity...
+                </p>
+
+                <p class="red">
+                    ERROR: Invalid numeric value
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>⚠️ OBSERVATION</span>
+
+                <p>
+                    The humidity value contains
+                    a percentage symbol.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORIGINAL CODE -->
+
+    <section class="code-section">
+
+        <div class="section-title">
+
+            <h2>💻 ORIGINAL CODE</h2>
+
+            <span class="failed">
+                ● FAILED
+            </span>
+
+        </div>
+
+
+        <pre><code>
+public class WeatherSensor {
+
+    public static void main(String[] args) {
+
+        String humidity = "75%";
+
+        double value =
+            Double.parseDouble(humidity);
+
+        System.out.println(
+            "Humidity: " + value
+        );
+
+    }
+}
+        </code></pre>
+
+    </section>
+
+
+    <!-- DIAGNOSIS -->
+
+    <section class="diagnosis">
+
+        <h2>🧠 DIAGNOSIS</h2>
+
+        <p class="question">
+            What exception caused this incident?
+        </p>
+
+
+        <select id="exception">
+
+            <option value="">
+                Select the exception
+            </option>
+
+            <option value="NullPointerException">
+                NullPointerException
+            </option>
+
+            <option value="ArithmeticException">
+                ArithmeticException
+            </option>
+
+            <option value="ArrayIndexOutOfBoundsException">
+                ArrayIndexOutOfBoundsException
+            </option>
+
+            <option value="NumberFormatException">
+                NumberFormatException
+            </option>
+
+            <option value="FileNotFoundException">
+                FileNotFoundException
+            </option>
+
+        </select>
+
+
+        <p class="question">
+            Explain why the program failed.
+        </p>
+
+
+        <textarea
+            id="explanation"
+            placeholder="Explain the root cause..."></textarea>
+
+
+        <button onclick="diagnose()">
+            SUBMIT DIAGNOSIS →
+        </button>
+
+
+        <div id="result"></div>
+
+    </section>
+
+
+    <!-- PATCH -->
+
+    <section id="fixSection" class="fix-section">
+
+        <h2>🔧 PATCH THE PROGRAM</h2>
+
+        <p>
+            Remove the percentage symbol before
+            converting the value into a number.
+        </p>
+
+
+        <div class="code-label">
+            ORIGINAL
+        </div>
+
+
+        <pre><code>
+double value =
+    Double.parseDouble(humidity);
+        </code></pre>
+
+
+        <div class="code-label">
+            YOUR PATCH
+        </div>
+
+
+        <textarea
+            id="codeFix"
+            spellcheck="false">double value = Double.parseDouble(humidity);</textarea>
+
+
+        <button onclick="verifyCodeFix()">
+            ▶ VERIFY PATCH
+        </button>
+
+
+        <div id="fixResult"></div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+
+function diagnose() {
+
+    let exception =
+        document.getElementById("exception").value;
+
+    let result =
+        document.getElementById("result");
+
+
+    if (exception === "NumberFormatException") {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                ✅ CORRECT DIAGNOSIS
+
+                <p>
+                The program tries to convert
+                <b>"75%"</b> into a number.
+                </p>
+
+                <p>
+                The percentage symbol is not a valid
+                part of a Java numeric value.
+                </p>
+
+                <p>
+                Therefore,
+                <b>Double.parseDouble()</b>
+                throws a NumberFormatException.
+                </p>
+
+            </div>
+
+        `;
+
+
+        document.getElementById("fixSection")
+            .style.display = "block";
+
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ INCORRECT DIAGNOSIS
+
+                <p>
+                Look at the exact value received
+                from the weather sensor.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+function verifyCodeFix() {
+
+    let code =
+        document.getElementById("codeFix").value.trim();
+
+    let result =
+        document.getElementById("fixResult");
+
+
+    if (
+        code.includes("replace") ||
+        code.includes("substring") ||
+        code.includes("75")
+    ) {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                🟢 PATCH VERIFIED
+
+                <p>
+                The percentage symbol is removed
+                before numeric conversion.
+                </p>
+
+                <hr>
+
+                <h3>PROGRAM OUTPUT</h3>
+
+                <pre>
+Humidity: 75.0%
+                </pre>
+
+                <h3>🎉 CASE RESOLVED</h3>
+
+                <p>
+                Exception:
+                NumberFormatException
+                </p>
+
+                <p>
+                Root Cause:
+                Double.parseDouble() received
+                a string containing '%'.
+                </p>
+
+                <p>
+                Fix:
+                Remove the '%' symbol before
+                converting the string to a number.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ PATCH FAILED
+
+                <p>
+                The percentage symbol is still
+                being passed to parseDouble().
+                </p>
+
+                <p>
+                Hint:
+                Clean the sensor value before
+                converting it.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

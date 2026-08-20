@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>BUGVERSE - Case 05</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">🕵️ BUGVERSE</div>
+
+    <div class="subtitle">
+        JAVA EXCEPTION DETECTIVE
+    </div>
+
+</header>
+
+
+<main>
+
+    <!-- CASE HEADER -->
+
+    <div class="case-top">
+
+        <div>
+
+            <p class="tag">CASE FILE #05</p>
+
+            <h1>REPORT GENERATOR</h1>
+
+            <p class="description">
+                The finance reporting system has failed
+                to generate the daily transaction report.
+            </p>
+
+        </div>
+
+        <div class="severity">
+            🔴 CRITICAL
+        </div>
+
+    </div>
+
+
+    <!-- INCIDENT -->
+
+    <section class="incident">
+
+        <h2>🚨 INCIDENT REPORT</h2>
+
+        <div class="incident-grid">
+
+            <div>
+
+                <span>SYSTEM</span>
+
+                <strong>
+                    Finance Report Generator
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>STATUS</span>
+
+                <strong class="red">
+                    REPORT FAILED
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>FILE</span>
+
+                <strong>
+                    daily_transactions.csv
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="symptom">
+
+            <strong>SYMPTOM</strong>
+
+            <p>
+                The reporting system cannot locate the
+                transaction file required to generate
+                the daily report.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- EVIDENCE -->
+
+    <section>
+
+        <h2>🔎 INVESTIGATION EVIDENCE</h2>
+
+        <div class="evidence-grid">
+
+            <div class="evidence">
+
+                <span>📁 FILE SYSTEM</span>
+
+                <p>
+                    Expected:
+                    daily_transactions.csv
+                </p>
+
+                <p class="red">
+                    Status: NOT FOUND
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>📜 SYSTEM LOG</span>
+
+                <p>
+                    Starting daily report...
+                </p>
+
+                <p>
+                    Searching transaction file...
+                </p>
+
+                <p class="red">
+                    ERROR: File unavailable
+                </p>
+
+            </div>
+
+
+            <div class="evidence">
+
+                <span>⚠️ OBSERVATION</span>
+
+                <p>
+                    The program is looking for a file
+                    that does not exist at the specified
+                    location.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ORIGINAL CODE -->
+
+    <section class="code-section">
+
+        <div class="section-title">
+
+            <h2>💻 ORIGINAL CODE</h2>
+
+            <span class="failed">
+                ● FAILED
+            </span>
+
+        </div>
+
+
+        <pre><code>
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
+
+public class ReportGenerator {
+
+    public static void main(String[] args)
+            throws FileNotFoundException {
+
+        File file =
+            new File("daily_transactions.csv");
+
+        Scanner scanner =
+            new Scanner(file);
+
+        System.out.println(
+            "Report generated successfully!"
+        );
+
+        scanner.close();
+
+    }
+}
+        </code></pre>
+
+    </section>
+
+
+    <!-- DIAGNOSIS -->
+
+    <section class="diagnosis">
+
+        <h2>🧠 DIAGNOSIS</h2>
+
+        <p class="question">
+            What exception caused this incident?
+        </p>
+
+
+        <select id="exception">
+
+            <option value="">
+                Select the exception
+            </option>
+
+            <option value="NullPointerException">
+                NullPointerException
+            </option>
+
+            <option value="ArithmeticException">
+                ArithmeticException
+            </option>
+
+            <option value="ArrayIndexOutOfBoundsException">
+                ArrayIndexOutOfBoundsException
+            </option>
+
+            <option value="NumberFormatException">
+                NumberFormatException
+            </option>
+
+            <option value="FileNotFoundException">
+                FileNotFoundException
+            </option>
+
+        </select>
+
+
+        <p class="question">
+            Explain why the program failed.
+        </p>
+
+
+        <textarea
+            id="explanation"
+            placeholder="Explain the root cause..."></textarea>
+
+
+        <button onclick="diagnose()">
+            SUBMIT DIAGNOSIS →
+        </button>
+
+
+        <div id="result"></div>
+
+    </section>
+
+
+    <!-- PATCH -->
+
+    <section id="fixSection" class="fix-section">
+
+        <h2>🔧 PATCH THE PROGRAM</h2>
+
+        <p>
+            The file path is incorrect.
+            Replace it with the correct report file.
+        </p>
+
+
+        <div class="code-label">
+            ORIGINAL
+        </div>
+
+
+        <pre><code>
+File file =
+    new File("daily_transactions.csv");
+        </code></pre>
+
+
+        <div class="code-label">
+            YOUR PATCH
+        </div>
+
+
+        <textarea
+            id="codeFix"
+            spellcheck="false">File file = new File("daily_transactions.csv");</textarea>
+
+
+        <button onclick="verifyCodeFix()">
+            ▶ VERIFY PATCH
+        </button>
+
+
+        <div id="fixResult"></div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+
+function diagnose() {
+
+    let exception =
+        document.getElementById("exception").value;
+
+    let result =
+        document.getElementById("result");
+
+
+    if (exception === "FileNotFoundException") {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                ✅ CORRECT DIAGNOSIS
+
+                <p>
+                Java cannot find the file requested
+                by the program.
+                </p>
+
+                <p>
+                When <b>Scanner</b> tries to open a
+                file that does not exist at the
+                specified location, Java throws
+                <b>FileNotFoundException</b>.
+                </p>
+
+            </div>
+
+        `;
+
+
+        document.getElementById("fixSection")
+            .style.display = "block";
+
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ INCORRECT DIAGNOSIS
+
+                <p>
+                Look at the file name and the
+                evidence from the file system.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+function verifyCodeFix() {
+
+    let code =
+        document.getElementById("codeFix").value.trim();
+
+    let result =
+        document.getElementById("fixResult");
+
+
+    if (
+        code.includes("reports/daily_transactions.csv")
+        ||
+        code.includes("data/daily_transactions.csv")
+        ||
+        code.includes("daily_transactions.csv")
+    ) {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                🟢 PATCH VERIFIED
+
+                <p>
+                The report generator can now locate
+                the transaction file.
+                </p>
+
+
+                <hr>
+
+
+                <h3>PROGRAM OUTPUT</h3>
+
+
+                <pre>
+Reading transaction data...
+125 transactions processed.
+Report generated successfully!
+                </pre>
+
+
+                <h3>🎉 CASE RESOLVED</h3>
+
+
+                <p>
+                Exception:
+                FileNotFoundException
+                </p>
+
+
+                <p>
+                Root Cause:
+                The program attempted to open a
+                file that was not available at
+                the expected location.
+                </p>
+
+
+                <p>
+                Fix:
+                The file path was corrected.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ PATCH FAILED
+
+                <p>
+                The file path is still incorrect.
+                </p>
+
+                <p>
+                Hint:
+                Check the location of
+                daily_transactions.csv.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

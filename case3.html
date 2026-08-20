@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>BUGVERSE - Case 03</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+<header>
+
+    <div class="logo">🕵️ BUGVERSE</div>
+
+    <div class="subtitle">
+        JAVA EXCEPTION DETECTIVE
+    </div>
+
+</header>
+
+
+<main>
+
+
+    <!-- CASE HEADER -->
+
+    <div class="case-top">
+
+        <div>
+
+            <p class="tag">CASE FILE #03</p>
+
+            <h1>TICKET QUEUE</h1>
+
+            <p class="description">
+                A concert ticket booking system has stopped
+                processing customer requests during a
+                sudden booking surge.
+            </p>
+
+        </div>
+
+        <div class="severity">
+            🟠 HIGH
+        </div>
+
+    </div>
+
+
+
+    <!-- INCIDENT -->
+
+    <section class="incident">
+
+        <h2>🚨 INCIDENT REPORT</h2>
+
+
+        <div class="incident-grid">
+
+            <div>
+
+                <span>SYSTEM</span>
+
+                <strong>
+                    Concert Ticket Queue
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>STATUS</span>
+
+                <strong class="red">
+                    BOOKING INTERRUPTED
+                </strong>
+
+            </div>
+
+
+            <div>
+
+                <span>REQUESTS</span>
+
+                <strong>
+                    5 / 5
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <div class="symptom">
+
+            <strong>SYMPTOM</strong>
+
+            <p>
+                The booking system crashes while processing
+                the ticket queue even though the queue
+                contains a fixed number of requests.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- EVIDENCE -->
+
+    <section>
+
+        <h2>🔎 INVESTIGATION EVIDENCE</h2>
+
+
+        <div class="evidence-grid">
+
+
+            <div class="evidence">
+
+                <span>🎟️ QUEUE DATA</span>
+
+                <p>
+                    Ticket slots: 5
+                </p>
+
+                <p>
+                    Valid indexes: 0 – 4
+                </p>
+
+            </div>
+
+
+
+            <div class="evidence">
+
+                <span>📜 SYSTEM LOG</span>
+
+                <p>
+                    Processing ticket requests...
+                </p>
+
+                <p>
+                    Request 1 ✓
+                </p>
+
+                <p>
+                    Request 2 ✓
+                </p>
+
+                <p>
+                    Request 3 ✓
+                </p>
+
+                <p>
+                    Request 4 ✓
+                </p>
+
+                <p class="red">
+                    Request 5 ✕
+                </p>
+
+            </div>
+
+
+
+            <div class="evidence">
+
+                <span>⚠️ OBSERVATION</span>
+
+                <p>
+                    The program accesses an array
+                    position outside its valid range.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ORIGINAL CODE -->
+
+    <section class="code-section">
+
+
+        <div class="section-title">
+
+            <h2>💻 ORIGINAL CODE</h2>
+
+            <span class="failed">
+                ● FAILED
+            </span>
+
+        </div>
+
+
+        <pre><code>
+public class TicketQueue {
+
+    public static void main(String[] args) {
+
+        String[] tickets = {
+            "A101",
+            "A102",
+            "A103",
+            "A104",
+            "A105"
+        };
+
+        for (int i = 0; i <= tickets.length; i++) {
+
+            System.out.println(
+                "Processing ticket: "
+                + tickets[i]
+            );
+
+        }
+
+    }
+}
+        </code></pre>
+
+    </section>
+
+
+
+    <!-- DIAGNOSIS -->
+
+    <section class="diagnosis">
+
+
+        <h2>🧠 DIAGNOSIS</h2>
+
+
+        <p class="question">
+            What exception caused this incident?
+        </p>
+
+
+        <select id="exception">
+
+            <option value="">
+                Select the exception
+            </option>
+
+            <option value="NullPointerException">
+                NullPointerException
+            </option>
+
+            <option value="ArithmeticException">
+                ArithmeticException
+            </option>
+
+            <option value="ArrayIndexOutOfBoundsException">
+                ArrayIndexOutOfBoundsException
+            </option>
+
+            <option value="NumberFormatException">
+                NumberFormatException
+            </option>
+
+            <option value="FileNotFoundException">
+                FileNotFoundException
+            </option>
+
+        </select>
+
+
+        <p class="question">
+            Explain why the program failed.
+        </p>
+
+
+        <textarea
+            id="explanation"
+            placeholder="Explain the root cause..."></textarea>
+
+
+        <button onclick="diagnose()">
+            SUBMIT DIAGNOSIS →
+        </button>
+
+
+        <div id="result"></div>
+
+    </section>
+
+
+
+    <!-- PATCH -->
+
+    <section id="fixSection" class="fix-section">
+
+
+        <h2>🔧 PATCH THE PROGRAM</h2>
+
+
+        <p>
+            Fix the loop so that it only accesses
+            valid array positions.
+        </p>
+
+
+        <div class="code-label">
+            ORIGINAL
+        </div>
+
+
+        <pre><code>
+for (int i = 0; i <= tickets.length; i++)
+        </code></pre>
+
+
+
+        <div class="code-label">
+            YOUR PATCH
+        </div>
+
+
+        <textarea
+            id="codeFix"
+            spellcheck="false">for (int i = 0; i <= tickets.length; i++)</textarea>
+
+
+        <button onclick="verifyCodeFix()">
+            ▶ VERIFY PATCH
+        </button>
+
+
+        <div id="fixResult"></div>
+
+
+    </section>
+
+
+</main>
+
+
+
+<script>
+
+
+function diagnose() {
+
+    let exception =
+        document.getElementById("exception").value;
+
+    let result =
+        document.getElementById("result");
+
+
+    if (
+        exception ===
+        "ArrayIndexOutOfBoundsException"
+    ) {
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                ✅ CORRECT DIAGNOSIS
+
+                <p>
+                The loop uses
+                <b>i <= tickets.length</b>.
+                </p>
+
+                <p>
+                An array with 5 elements has valid
+                indexes from <b>0 to 4</b>.
+                </p>
+
+                <p>
+                When i becomes 5, the program tries
+                to access tickets[5], which does not exist.
+                </p>
+
+            </div>
+
+        `;
+
+
+        document.getElementById("fixSection")
+            .style.display = "block";
+
+
+    } else {
+
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ INCORRECT DIAGNOSIS
+
+                <p>
+                Look carefully at the array size
+                and the loop condition.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+function verifyCodeFix() {
+
+    let code =
+        document.getElementById("codeFix").value.trim();
+
+    let result =
+        document.getElementById("fixResult");
+
+
+    if (
+        code.includes(
+            "i < tickets.length"
+        )
+    ) {
+
+
+        result.innerHTML = `
+
+            <div class="success">
+
+                🟢 PATCH VERIFIED
+
+                <p>
+                The loop now stops before accessing
+                an invalid array position.
+                </p>
+
+
+                <hr>
+
+
+                <h3>PROGRAM OUTPUT</h3>
+
+
+                <pre>
+Processing ticket: A101
+Processing ticket: A102
+Processing ticket: A103
+Processing ticket: A104
+Processing ticket: A105
+                </pre>
+
+
+                <h3>🎉 CASE RESOLVED</h3>
+
+
+                <p>
+                Exception:
+                ArrayIndexOutOfBoundsException
+                </p>
+
+
+                <p>
+                Root Cause:
+                The loop used <= instead of <.
+                </p>
+
+
+                <p>
+                Fix:
+                The loop now runs while
+                i &lt; tickets.length.
+                </p>
+
+            </div>
+
+        `;
+
+
+    } else {
+
+
+        result.innerHTML = `
+
+            <div class="error">
+
+                ❌ PATCH FAILED
+
+                <p>
+                The loop can still access an
+                invalid array index.
+                </p>
+
+
+                <p>
+                Hint:
+                Java arrays start at index 0.
+                The last valid index is
+                <b>length - 1</b>.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
